@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { adminReply, adminThread, listThreads, myThread, sendMessage } from "../controllers/supportController.js";
+import { authenticate, authorize, requireActiveProfile } from "../middleware/auth.js";
+const router = Router();
+router.use(authenticate);
+router.get("/threads", authorize("admin"), listThreads);
+router.get("/threads/:userId", authorize("admin"), adminThread);
+router.post("/threads/:userId", authorize("admin"), adminReply);
+router.use(authorize("buyer", "farmer"), requireActiveProfile);
+router.get("/", myThread);
+router.post("/", sendMessage);
+export default router;

@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { approveProduct, createProduct, deleteProduct, getProduct, listProducts, updateProduct, uploadProductImage } from "../controllers/productController.js";
+import { authenticate, authorize, optionalAuth, requireActiveProfile } from "../middleware/auth.js";
+import { createImageUpload } from "../middleware/upload.js";
+const router = Router();
+router.get("/", optionalAuth, listProducts); router.get("/:productId", getProduct);
+router.post("/upload-image", authenticate, authorize("farmer", "admin"), requireActiveProfile, createImageUpload("farmer_product").single("image"), uploadProductImage);
+router.post("/", authenticate, authorize("farmer", "admin"), requireActiveProfile, createProduct);
+router.patch("/:id", authenticate, authorize("farmer", "admin"), requireActiveProfile, updateProduct);
+router.delete("/:id", authenticate, authorize("farmer", "admin"), requireActiveProfile, deleteProduct);
+router.patch("/:id/approval", authenticate, authorize("admin"), approveProduct);
+export default router;

@@ -1,0 +1,15 @@
+import { Router } from "express";
+import authRoutes from "./authRoutes.js";
+import userRoutes from "./userRoutes.js";
+import productRoutes from "./productRoutes.js";
+import orderRoutes from "./orderRoutes.js";
+import paymentRoutes from "./paymentRoutes.js";
+import advertisementRoutes from "./advertisementRoutes.js";
+import adminRoutes from "./adminRoutes.js";
+import messageRoutes from "./messageRoutes.js";
+import walletRoutes from "./walletRoutes.js";
+import assistantRoutes from "./assistantRoutes.js";
+import supportRoutes from "./supportRoutes.js";
+const router = Router();
+router.use("/auth", authRoutes); router.use("/users", userRoutes); router.use("/products", productRoutes); router.use("/orders", orderRoutes); router.use("/payments", paymentRoutes); router.use("/advertisements", advertisementRoutes); router.use("/admin", adminRoutes); router.use("/messages", messageRoutes); router.use("/wallet", walletRoutes); router.use("/assistant", assistantRoutes); router.use("/support", supportRoutes);
+export default router;
